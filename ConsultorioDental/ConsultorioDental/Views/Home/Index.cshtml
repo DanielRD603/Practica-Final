@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-light p-5 rounded-3 mb-4">
+            <h1 class="display-4">
+                <i class="bi bi-heart-pulse text-primary"></i>
+                Bienvenido al Sistema de Gestión de Citas
+            </h1>
+            <p class="lead">Consultorio Dental - Administración Integral</p>
+            <hr class="my-4">
+            <p>Gestiona eficientemente las citas, pacientes, dentistas y motivos de consulta de tu consultorio dental.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-check text-primary" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Citas</h5>
+                <p class="card-text">Administra las citas del consultorio</p>
+                <a asp-controller="Citas" asp-action="Index" class="btn btn-primary">
+                    <i class="bi bi-arrow-right"></i> Ir a Citas
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-people text-success" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Pacientes</h5>
+                <p class="card-text">Gestiona la información de pacientes</p>
+                <a asp-controller="Pacientes" asp-action="Index" class="btn btn-success">
+                    <i class="bi bi-arrow-right"></i> Ir a Pacientes
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge text-info" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Dentistas</h5>
+                <p class="card-text">Administra el personal odontológico</p>
+                <a asp-controller="Dentistas" asp-action="Index" class="btn btn-info text-white">
+                    <i class="bi bi-arrow-right"></i> Ir a Dentistas
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-clipboard2-pulse text-warning" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Motivos</h5>
+                <p class="card-text">Define motivos de consulta</p>
+                <a asp-controller="Motivos" asp-action="Index" class="btn btn-warning">
+                    <i class="bi bi-arrow-right"></i> Ir a Motivos
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Características del Sistema</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-check-circle text-success"></i> Gestión Completa</h6>
+                        <ul>
+                            <li>CRUD completo para todas las entidades</li>
+                            <li>Validaciones de integridad de datos</li>
+                            <li>Manejo de errores robusto</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-check-circle text-success"></i> Funcionalidades Avanzadas</h6>
+                        <ul>
+                            <li>Cálculo automático de estado de citas</li>
+                            <li>Tiempo restante hasta la cita</li>
+                            <li>Exportación a formato CSV</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

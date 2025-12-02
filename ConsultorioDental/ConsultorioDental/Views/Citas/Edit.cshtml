@@ -1,0 +1,102 @@
+@model ConsultorioDental.Models.Cita
+
+@{
+    ViewData["Title"] = "Editar Cita";
+}
+
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h3><i class="bi bi-pencil"></i> Editar Cita</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Citas/Edit">
+
+                    <input type="hidden" name="CitaID" value="@Model.CitaID" />
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">ID</label>
+                                <input type="text" class="form-control" value="@Model.CitaID" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Paciente</label>
+                                <select name="PacienteID" class="form-select" required>
+                                    @foreach (var item in ViewBag.Pacientes as SelectList)
+                                    {
+                                        <option value="@item.Value" selected="@(item.Value == Model.PacienteID.ToString())">@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Dentista</label>
+                                <select name="DentistaID" class="form-select" required>
+                                    @foreach (var item in ViewBag.Dentistas as SelectList)
+                                    {
+                                        <option value="@item.Value" selected="@(item.Value == Model.DentistaID.ToString())">@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Motivo</label>
+                                <select name="MotivoID" class="form-select" required>
+                                    @foreach (var item in ViewBag.Motivos as SelectList)
+                                    {
+                                        <option value="@item.Value" selected="@(item.Value == Model.MotivoID.ToString())">@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Fecha</label>
+                                <input name="Fecha" type="date" class="form-control" value="@Model.Fecha.ToString("yyyy-MM-dd")" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Hora</label>
+                                <input name="Hora" type="time" class="form-control" value="@Model.Hora.ToString(@"hh\:mm")" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Duración (minutos)</label>
+                                <input name="Duracion" type="number" min="15" max="480" class="form-control" value="@Model.Duracion" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Citas/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-save"></i> Actualizar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

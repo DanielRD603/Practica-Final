@@ -1,0 +1,96 @@
+@model ConsultorioDental.Models.Cita
+
+@{
+    ViewData["Title"] = "Eliminar Cita";
+}
+
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3><i class="bi bi-exclamation-triangle"></i> Eliminar Cita</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>¿Está seguro que desea eliminar esta cita?</strong>
+                    <p class="mb-0">Esta acción no se puede deshacer.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">ID:</dt>
+                            <dd class="col-sm-8">@Model.CitaID</dd>
+
+                            <dt class="col-sm-4">Paciente:</dt>
+                            <dd class="col-sm-8">@Model.Paciente?.Nombre @Model.Paciente?.Apellido</dd>
+
+                            <dt class="col-sm-4">Dentista:</dt>
+                            <dd class="col-sm-8">Dr. @Model.Dentista?.Nombre @Model.Dentista?.Apellido</dd>
+
+                            <dt class="col-sm-4">Motivo:</dt>
+                            <dd class="col-sm-8">@Model.Motivo?.Descripcion</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Fecha:</dt>
+                            <dd class="col-sm-8">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+
+                            <dt class="col-sm-4">Hora:</dt>
+                            <dd class="col-sm-8">@Model.Hora.ToString(@"hh\:mm")</dd>
+
+                            <dt class="col-sm-4">Duración:</dt>
+                            <dd class="col-sm-8">@Model.Duracion minutos</dd>
+
+                            <dt class="col-sm-4">Estado:</dt>
+                            <dd class="col-sm-8">
+                                @if (Model.Estado == "Vigente")
+                                {
+                                    <span class="badge bg-success">@Model.Estado</span>
+                                }
+                                else if (Model.Estado == "En Proceso")
+                                {
+                                    <span class="badge bg-warning">@Model.Estado</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@Model.Estado</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <form method="post" action="/Citas/Delete" onsubmit="return confirmarEliminacion();">
+                    <input type="hidden" name="id" value="@Model.CitaID" />
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Citas/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger" id="btnEliminar">
+                            <i class="bi bi-trash"></i> Eliminar Cita
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmarEliminacion() {
+        document.getElementById('btnEliminar').disabled = true;
+        return true;
+    }
+
+    if (window.history && window.history.pushState) {
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function() {
+            window.history.pushState(null, null, window.location.href);
+            alert("Esta página ya no está disponible. Use el menú de navegación.");
+            window.location.href = "/Citas/Index";
+        };
+    }
+</script>

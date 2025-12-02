@@ -1,0 +1,67 @@
+@model ConsultorioDental.Models.Paciente
+
+@{
+    ViewData["Title"] = "Eliminar Paciente";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3><i class="bi bi-exclamation-triangle"></i> Eliminar Paciente</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>¿Está seguro que desea eliminar este paciente?</strong>
+                    <p class="mb-0">Esta acción no se puede deshacer.</p>
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-3">ID:</dt>
+                    <dd class="col-sm-9">@Model.PacienteID</dd>
+
+                    <dt class="col-sm-3">Nombre:</dt>
+                    <dd class="col-sm-9">@Model.Nombre</dd>
+
+                    <dt class="col-sm-3">Apellido:</dt>
+                    <dd class="col-sm-9">@Model.Apellido</dd>
+
+                    <dt class="col-sm-3">Teléfono:</dt>
+                    <dd class="col-sm-9">@Model.Telefono</dd>
+
+                    <dt class="col-sm-3">Email:</dt>
+                    <dd class="col-sm-9">@Model.Email</dd>
+                </dl>
+
+                <form method="post" action="/Pacientes/Delete" onsubmit="return confirmarEliminacion();">
+                    <input type="hidden" name="id" value="@Model.PacienteID" />
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Pacientes/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger" id="btnEliminar">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmarEliminacion() {
+        document.getElementById('btnEliminar').disabled = true;
+        return true;
+    }
+
+    if (window.history && window.history.pushState) {
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function() {
+            window.history.pushState(null, null, window.location.href);
+            alert("Esta página ya no está disponible. Use el menú de navegación.");
+            window.location.href = "/Pacientes/Index";
+        };
+    }
+</script>

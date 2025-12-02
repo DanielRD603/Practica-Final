@@ -1,0 +1,64 @@
+@model IEnumerable<ConsultorioDental.Models.Motivo>
+
+@{
+    ViewData["Title"] = "Motivos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-clipboard2-pulse"></i> Motivos de Consulta</h1>
+    <div>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nuevo Motivo
+        </a>
+        <a asp-action="ExportarCSV" class="btn btn-primary">
+            <i class="bi bi-download"></i> Exportar CSV
+        </a>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Descripción</th>
+                            <th>Costo Estimado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.MotivoID</td>
+                                <td>@item.Descripcion</td>
+                                <td>@item.CostoEstimado.ToString("C")</td>
+                                <td class="table-actions text-center">
+                                    <a asp-action="Edit" asp-route-id="@item.MotivoID"
+                                       class="btn btn-sm btn-warning" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.MotivoID"
+                                       class="btn btn-sm btn-danger" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> No hay motivos registrados.
+                <a asp-action="Create" class="alert-link">Crear el primero</a>
+            </div>
+        }
+    </div>
+</div>

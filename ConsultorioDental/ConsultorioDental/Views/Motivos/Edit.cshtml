@@ -1,0 +1,53 @@
+@model ConsultorioDental.Models.Motivo
+
+@{
+    ViewData["Title"] = "Editar Motivo";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h3><i class="bi bi-pencil"></i> Editar Motivo</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Motivos/Edit">
+
+                    <input type="hidden" name="MotivoID" value="@Model.MotivoID" />
+
+                    <div class="mb-3">
+                        <label class="form-label">ID</label>
+                        <input type="text" class="form-control" value="@Model.MotivoID" disabled />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea name="Descripcion" class="form-control" rows="3" required>@Model.Descripcion</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Costo Estimado</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input name="CostoEstimado" type="text" class="form-control"
+                                   value="@Model.CostoEstimado.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                                   required
+                                   pattern="[0-9]+([.][0-9]{1,2})?"
+                                   title="Use formato: 100.00 (punto para decimales)" />
+                        </div>
+                        <small class="form-text text-muted">Use punto (.) para decimales. Ejemplo: 100.50</small>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Motivos/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-save"></i> Actualizar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

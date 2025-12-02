@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Crear Paciente";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3><i class="bi bi-person-plus"></i> Crear Nuevo Paciente</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Pacientes/Create">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input name="Nombre" type="text" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Apellido</label>
+                        <input name="Apellido" type="text" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input name="Telefono" type="tel" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input name="Email" type="email" class="form-control" required />
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Pacientes/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

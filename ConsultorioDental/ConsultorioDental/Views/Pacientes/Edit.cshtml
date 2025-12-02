@@ -1,0 +1,75 @@
+@model ConsultorioDental.Models.Paciente
+
+@{
+    ViewData["Title"] = "Editar Paciente";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h3><i class="bi bi-pencil"></i> Editar Paciente</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Pacientes/Edit">
+
+                    <input type="hidden" name="PacienteID" value="@Model.PacienteID" />
+
+                    <div class="mb-3">
+                        <label class="form-label">ID</label>
+                        <input type="text" class="form-control" value="@Model.PacienteID" disabled />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input name="Nombre" type="text" class="form-control" value="@Model.Nombre" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Apellido</label>
+                        <input name="Apellido" type="text" class="form-control" value="@Model.Apellido" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input name="Telefono" type="tel" class="form-control" value="@Model.Telefono" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input name="Email" type="email" class="form-control" value="@Model.Email" required />
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Pacientes/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning" id="btnActualizar">
+                            <i class="bi bi-save"></i> Actualizar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let formularioEnviado = false;
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+        if (formularioEnviado) {
+            e.preventDefault();
+            return false;
+        }
+        formularioEnviado = true;
+        document.getElementById('btnActualizar').disabled = true;
+        document.getElementById('btnActualizar').innerHTML = '<span class="spinner-border spinner-border-sm"></span> Actualizando...';
+    });
+
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+            window.location.href = "/Pacientes/Index";
+        }
+    });
+</script>

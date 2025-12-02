@@ -1,0 +1,55 @@
+@model ConsultorioDental.Models.Dentista
+
+@{
+    ViewData["Title"] = "Editar Dentista";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h3><i class="bi bi-pencil"></i> Editar Dentista</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Dentistas/Edit">
+
+                    <input type="hidden" name="DentistaID" value="@Model.DentistaID" />
+
+                    <div class="mb-3">
+                        <label class="form-label">ID</label>
+                        <input type="text" class="form-control" value="@Model.DentistaID" disabled />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input name="Nombre" type="text" class="form-control" value="@Model.Nombre" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Apellido</label>
+                        <input name="Apellido" type="text" class="form-control" value="@Model.Apellido" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Especialidad</label>
+                        <input name="Especialidad" type="text" class="form-control" value="@Model.Especialidad" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input name="Telefono" type="tel" class="form-control" value="@Model.Telefono" required />
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Dentistas/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-save"></i> Actualizar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

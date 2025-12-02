@@ -1,0 +1,98 @@
+@{
+    ViewData["Title"] = "Crear Cita";
+}
+
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3><i class="bi bi-calendar-plus"></i> Crear Nueva Cita</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Citas/Create">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Paciente</label>
+                                <select name="PacienteID" class="form-select" required>
+                                    <option value="">-- Seleccione un paciente --</option>
+                                    @foreach (var item in ViewBag.Pacientes as SelectList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Dentista</label>
+                                <select name="DentistaID" class="form-select" required>
+                                    <option value="">-- Seleccione un dentista --</option>
+                                    @foreach (var item in ViewBag.Dentistas as SelectList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label">Motivo de Consulta</label>
+                                <select name="MotivoID" class="form-select" required>
+                                    <option value="">-- Seleccione un motivo --</option>
+                                    @foreach (var item in ViewBag.Motivos as SelectList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Fecha</label>
+                                <input name="Fecha" type="date" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Hora</label>
+                                <input name="Hora" type="time" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Duración (minutos)</label>
+                                <input name="Duracion" type="number" min="15" max="480" class="form-control" required />
+                                <small class="form-text text-muted">Entre 15 y 480 minutos</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Nota:</strong> El estado y tiempo restante se calcularán automáticamente.
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Citas/Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Guardar Cita
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
