@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ConsultorioDental.Data;
@@ -41,11 +40,56 @@ namespace ConsultorioDental.Controllers
             try
             {
                 var fechaHoraCita = Fecha.Add(Hora);
+
+                
                 if (fechaHoraCita < DateTime.Now)
                 {
                     TempData["Error"] = "No se puede crear una cita en el pasado";
                     await CargarDropDownLists();
                     return View();
+                }
+
+                
+                var citaHoraFin = fechaHoraCita.AddMinutes(Duracion);
+
+                var citasDentistaEnHorario = await _context.Citas
+                    .Where(c => c.DentistaID == DentistaID && c.Fecha == Fecha)
+                    .ToListAsync();
+
+                foreach (var citaExistente in citasDentistaEnHorario)
+                {
+                    var inicioExistente = Fecha.Add(citaExistente.Hora);
+                    var finExistente = inicioExistente.AddMinutes(citaExistente.Duracion);
+
+                   
+                    if ((fechaHoraCita >= inicioExistente && fechaHoraCita < finExistente) ||
+                        (citaHoraFin > inicioExistente && citaHoraFin <= finExistente) ||
+                        (fechaHoraCita <= inicioExistente && citaHoraFin >= finExistente))
+                    {
+                        TempData["Error"] = $"El dentista ya tiene una cita de {inicioExistente:HH:mm} a {finExistente:HH:mm}. Por favor elija otro horario.";
+                        await CargarDropDownLists();
+                        return View();
+                    }
+                }
+
+        
+                var citasPacienteEnHorario = await _context.Citas
+                    .Where(c => c.PacienteID == PacienteID && c.Fecha == Fecha)
+                    .ToListAsync();
+
+                foreach (var citaExistente in citasPacienteEnHorario)
+                {
+                    var inicioExistente = Fecha.Add(citaExistente.Hora);
+                    var finExistente = inicioExistente.AddMinutes(citaExistente.Duracion);
+
+                    if ((fechaHoraCita >= inicioExistente && fechaHoraCita < finExistente) ||
+                        (citaHoraFin > inicioExistente && citaHoraFin <= finExistente) ||
+                        (fechaHoraCita <= inicioExistente && citaHoraFin >= finExistente))
+                    {
+                        TempData["Error"] = $"El paciente ya tiene una cita de {inicioExistente:HH:mm} a {finExistente:HH:mm}. Por favor elija otro horario.";
+                        await CargarDropDownLists();
+                        return View();
+                    }
                 }
 
                 var cita = new Cita
@@ -74,11 +118,34 @@ namespace ConsultorioDental.Controllers
 
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null) return NotFound();
-            var cita = await _context.Citas.FindAsync(id);
-            if (cita == null) return NotFound();
-            await CargarDropDownLists(cita);
-            return View(cita);
+            if (id == null)
+            {
+                TempData["Error"] = "ID no proporcionado";
+                return RedirectToAction("Index");
+            }
+
+            try
+            {
+                Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+                Response.Headers["Pragma"] = "no-cache";
+                Response.Headers["Expires"] = "0";
+
+                var cita = await _context.Citas.FindAsync(id);
+
+                if (cita == null)
+                {
+                    TempData["Error"] = "La cita no existe o ya fue eliminada";
+                    return RedirectToAction("Index");
+                }
+
+                await CargarDropDownLists(cita);
+                return View(cita);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Error al cargar cita: {ex.Message}";
+                return RedirectToAction("Index");
+            }
         }
 
         [HttpPost]
@@ -90,11 +157,55 @@ namespace ConsultorioDental.Controllers
                 if (cita == null) return NotFound();
 
                 var fechaHoraCita = Fecha.Add(Hora);
+
+               
                 if (fechaHoraCita < DateTime.Now)
                 {
                     TempData["Error"] = "No se puede modificar a una fecha en el pasado";
                     await CargarDropDownLists(cita);
                     return View(cita);
+                }
+
+            
+                var citaHoraFin = fechaHoraCita.AddMinutes(Duracion);
+
+                var citasDentistaEnHorario = await _context.Citas
+                    .Where(c => c.DentistaID == DentistaID && c.Fecha == Fecha && c.CitaID != CitaID)
+                    .ToListAsync();
+
+                foreach (var citaExistente in citasDentistaEnHorario)
+                {
+                    var inicioExistente = Fecha.Add(citaExistente.Hora);
+                    var finExistente = inicioExistente.AddMinutes(citaExistente.Duracion);
+
+                    if ((fechaHoraCita >= inicioExistente && fechaHoraCita < finExistente) ||
+                        (citaHoraFin > inicioExistente && citaHoraFin <= finExistente) ||
+                        (fechaHoraCita <= inicioExistente && citaHoraFin >= finExistente))
+                    {
+                        TempData["Error"] = $"El dentista ya tiene una cita de {inicioExistente:HH:mm} a {finExistente:HH:mm}. Por favor elija otro horario.";
+                        await CargarDropDownLists(cita);
+                        return View(cita);
+                    }
+                }
+
+               
+                var citasPacienteEnHorario = await _context.Citas
+                    .Where(c => c.PacienteID == PacienteID && c.Fecha == Fecha && c.CitaID != CitaID)
+                    .ToListAsync();
+
+                foreach (var citaExistente in citasPacienteEnHorario)
+                {
+                    var inicioExistente = Fecha.Add(citaExistente.Hora);
+                    var finExistente = inicioExistente.AddMinutes(citaExistente.Duracion);
+
+                    if ((fechaHoraCita >= inicioExistente && fechaHoraCita < finExistente) ||
+                        (citaHoraFin > inicioExistente && citaHoraFin <= finExistente) ||
+                        (fechaHoraCita <= inicioExistente && citaHoraFin >= finExistente))
+                    {
+                        TempData["Error"] = $"El paciente ya tiene una cita de {inicioExistente:HH:mm} a {finExistente:HH:mm}. Por favor elija otro horario.";
+                        await CargarDropDownLists(cita);
+                        return View(cita);
+                    }
                 }
 
                 cita.PacienteID = PacienteID;

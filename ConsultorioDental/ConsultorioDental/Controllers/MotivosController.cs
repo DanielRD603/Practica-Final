@@ -34,7 +34,6 @@ namespace ConsultorioDental.Controllers
         {
             try
             {
-                // Convertir CostoEstimado manejando comas y puntos
                 decimal costoDecimal;
                 string costoLimpio = CostoEstimado.Replace(",", ".").Replace(" ", "");
 

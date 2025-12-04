@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ConsultorioDental.Data;
 using ConsultorioDental.Models;
@@ -55,10 +54,33 @@ namespace ConsultorioDental.Controllers
 
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null) return NotFound();
-            var dentista = await _context.Dentistas.FindAsync(id);
-            if (dentista == null) return NotFound();
-            return View(dentista);
+            if (id == null)
+            {
+                TempData["Error"] = "ID no proporcionado";
+                return RedirectToAction("Index");
+            }
+
+            try
+            {
+                Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+                Response.Headers["Pragma"] = "no-cache";
+                Response.Headers["Expires"] = "0";
+
+                var dentista = await _context.Dentistas.FindAsync(id);
+
+                if (dentista == null)
+                {
+                    TempData["Error"] = "El dentista no existe o ya fue eliminado";
+                    return RedirectToAction("Index");
+                }
+
+                return View(dentista);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Error al cargar dentista: {ex.Message}";
+                return RedirectToAction("Index");
+            }
         }
 
         [HttpPost]
