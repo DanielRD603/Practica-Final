@@ -31,6 +31,29 @@ namespace ConsultorioDental.Controllers
         {
             try
             {
+                
+                var pacienteConEmail = await _context.Pacientes
+                    .FirstOrDefaultAsync(p => p.Email.ToLower() == Email.ToLower());
+
+                if (pacienteConEmail != null)
+                {
+                    TempData["Error"] = $"Ya existe un paciente con el email '{Email}'. Por favor use otro email.";
+                    return View();
+                }
+
+              
+                var pacienteDuplicado = await _context.Pacientes
+                    .FirstOrDefaultAsync(p =>
+                        p.Nombre.ToLower() == Nombre.ToLower() &&
+                        p.Apellido.ToLower() == Apellido.ToLower() &&
+                        p.Telefono == Telefono);
+
+                if (pacienteDuplicado != null)
+                {
+                    TempData["Error"] = $"Ya existe un paciente con el nombre '{Nombre} {Apellido}' y teléfono '{Telefono}'. ¿Es la misma persona?";
+                    return View();
+                }
+
                 var paciente = new Paciente
                 {
                     Nombre = Nombre,
@@ -164,7 +187,7 @@ namespace ConsultorioDental.Controllers
 
                 TempData["Success"] = "Paciente eliminado exitosamente";
 
-             
+                
                 Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
                 Response.Headers["Pragma"] = "no-cache";
                 Response.Headers["Expires"] = "0";
@@ -183,7 +206,7 @@ namespace ConsultorioDental.Controllers
             var pacientes = await _context.Pacientes.ToListAsync();
             var csv = new StringBuilder();
 
-            
+          
             csv.AppendLine("PacienteID;Nombre;Apellido;Telefono;Email");
 
             foreach (var p in pacientes)
@@ -191,7 +214,7 @@ namespace ConsultorioDental.Controllers
                 csv.AppendLine($"{p.PacienteID};{p.Nombre};{p.Apellido};{p.Telefono};{p.Email}");
             }
 
-            
+          
             var bomBytes = Encoding.UTF8.GetPreamble();
             var csvBytes = Encoding.UTF8.GetBytes(csv.ToString());
             var finalBytes = bomBytes.Concat(csvBytes).ToArray();

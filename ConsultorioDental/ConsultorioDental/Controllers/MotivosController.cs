@@ -15,25 +15,26 @@ namespace ConsultorioDental.Controllers
             _context = context;
         }
 
-       
+        
         public async Task<IActionResult> Index()
         {
             var motivos = await _context.Motivos.ToListAsync();
             return View(motivos);
         }
 
-      
+       
         public IActionResult Create()
         {
             return View();
         }
 
-    
+       
         [HttpPost]
         public async Task<IActionResult> Create(string Descripcion, string CostoEstimado)
         {
             try
             {
+              
                 decimal costoDecimal;
                 string costoLimpio = CostoEstimado.Replace(",", ".").Replace(" ", "");
 
@@ -41,6 +42,16 @@ namespace ConsultorioDental.Controllers
                     System.Globalization.CultureInfo.InvariantCulture, out costoDecimal))
                 {
                     TempData["Error"] = "Formato de costo inválido. Use formato: 100.00";
+                    return View();
+                }
+
+               
+                var motivoExistente = await _context.Motivos
+                    .FirstOrDefaultAsync(m => m.Descripcion.ToLower() == Descripcion.ToLower());
+
+                if (motivoExistente != null)
+                {
+                    TempData["Error"] = $"Ya existe un motivo con la descripción '{Descripcion}'. Por favor use otra descripción.";
                     return View();
                 }
 
@@ -95,7 +106,7 @@ namespace ConsultorioDental.Controllers
             }
         }
 
-      
+       
         [HttpPost]
         public async Task<IActionResult> Edit(int MotivoID, string Descripcion, string CostoEstimado)
         {
@@ -104,6 +115,7 @@ namespace ConsultorioDental.Controllers
                 var motivo = await _context.Motivos.FindAsync(MotivoID);
                 if (motivo == null) return NotFound();
 
+               
                 decimal costoDecimal;
                 string costoLimpio = CostoEstimado.Replace(",", ".").Replace(" ", "");
 
@@ -111,6 +123,16 @@ namespace ConsultorioDental.Controllers
                     System.Globalization.CultureInfo.InvariantCulture, out costoDecimal))
                 {
                     TempData["Error"] = "Formato de costo inválido. Use formato: 100.00";
+                    return View(motivo);
+                }
+
+           
+                var motivoExistente = await _context.Motivos
+                    .FirstOrDefaultAsync(m => m.Descripcion.ToLower() == Descripcion.ToLower() && m.MotivoID != MotivoID);
+
+                if (motivoExistente != null)
+                {
+                    TempData["Error"] = $"Ya existe otro motivo con la descripción '{Descripcion}'. Por favor use otra descripción.";
                     return View(motivo);
                 }
 
@@ -130,6 +152,7 @@ namespace ConsultorioDental.Controllers
             }
         }
 
+    
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -163,7 +186,6 @@ namespace ConsultorioDental.Controllers
             }
         }
 
-       
         [HttpPost, ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
@@ -203,7 +225,7 @@ namespace ConsultorioDental.Controllers
             }
         }
 
-       
+        
         public async Task<IActionResult> ExportarCSV()
         {
             var motivos = await _context.Motivos.ToListAsync();

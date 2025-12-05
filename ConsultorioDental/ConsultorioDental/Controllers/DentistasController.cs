@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ConsultorioDental.Data;
 using ConsultorioDental.Models;
@@ -31,6 +32,19 @@ namespace ConsultorioDental.Controllers
         {
             try
             {
+ 
+                var dentistaExistente = await _context.Dentistas
+                    .FirstOrDefaultAsync(d =>
+                        d.Nombre == Nombre &&
+                        d.Apellido == Apellido &&
+                        d.Telefono == Telefono);
+
+                if (dentistaExistente != null)
+                {
+                    TempData["Error"] = "Ya existe un dentista con el mismo nombre, apellido y teléfono";
+                    return View();
+                }
+
                 var dentista = new Dentista
                 {
                     Nombre = Nombre,
@@ -90,6 +104,20 @@ namespace ConsultorioDental.Controllers
             {
                 var dentista = await _context.Dentistas.FindAsync(DentistaID);
                 if (dentista == null) return NotFound();
+
+
+                var dentistaExistente = await _context.Dentistas
+                    .FirstOrDefaultAsync(d =>
+                        d.DentistaID != DentistaID &&
+                        d.Nombre == Nombre &&
+                        d.Apellido == Apellido &&
+                        d.Telefono == Telefono);
+
+                if (dentistaExistente != null)
+                {
+                    TempData["Error"] = "Ya existe otro dentista con el mismo nombre, apellido y teléfono";
+                    return View(dentista);
+                }
 
                 dentista.Nombre = Nombre;
                 dentista.Apellido = Apellido;

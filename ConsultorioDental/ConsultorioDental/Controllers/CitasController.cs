@@ -41,7 +41,7 @@ namespace ConsultorioDental.Controllers
             {
                 var fechaHoraCita = Fecha.Add(Hora);
 
-                
+             
                 if (fechaHoraCita < DateTime.Now)
                 {
                     TempData["Error"] = "No se puede crear una cita en el pasado";
@@ -61,7 +61,7 @@ namespace ConsultorioDental.Controllers
                     var inicioExistente = Fecha.Add(citaExistente.Hora);
                     var finExistente = inicioExistente.AddMinutes(citaExistente.Duracion);
 
-                   
+                    
                     if ((fechaHoraCita >= inicioExistente && fechaHoraCita < finExistente) ||
                         (citaHoraFin > inicioExistente && citaHoraFin <= finExistente) ||
                         (fechaHoraCita <= inicioExistente && citaHoraFin >= finExistente))
@@ -72,7 +72,7 @@ namespace ConsultorioDental.Controllers
                     }
                 }
 
-        
+                
                 var citasPacienteEnHorario = await _context.Citas
                     .Where(c => c.PacienteID == PacienteID && c.Fecha == Fecha)
                     .ToListAsync();
@@ -82,6 +82,7 @@ namespace ConsultorioDental.Controllers
                     var inicioExistente = Fecha.Add(citaExistente.Hora);
                     var finExistente = inicioExistente.AddMinutes(citaExistente.Duracion);
 
+                    
                     if ((fechaHoraCita >= inicioExistente && fechaHoraCita < finExistente) ||
                         (citaHoraFin > inicioExistente && citaHoraFin <= finExistente) ||
                         (fechaHoraCita <= inicioExistente && citaHoraFin >= finExistente))
@@ -158,7 +159,7 @@ namespace ConsultorioDental.Controllers
 
                 var fechaHoraCita = Fecha.Add(Hora);
 
-               
+                
                 if (fechaHoraCita < DateTime.Now)
                 {
                     TempData["Error"] = "No se puede modificar a una fecha en el pasado";
@@ -166,7 +167,7 @@ namespace ConsultorioDental.Controllers
                     return View(cita);
                 }
 
-            
+           
                 var citaHoraFin = fechaHoraCita.AddMinutes(Duracion);
 
                 var citasDentistaEnHorario = await _context.Citas
@@ -188,7 +189,7 @@ namespace ConsultorioDental.Controllers
                     }
                 }
 
-               
+              
                 var citasPacienteEnHorario = await _context.Citas
                     .Where(c => c.PacienteID == PacienteID && c.Fecha == Fecha && c.CitaID != CitaID)
                     .ToListAsync();
